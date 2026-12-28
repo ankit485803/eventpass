@@ -1,0 +1,27 @@
+
+eventpass/
+├── client/                  # React (Vite) frontend
+│   ├── src/
+│   │   ├── api/             # Axios instance + auth interceptors
+│   │   ├── components/      # Navbar, EventCard, ProtectedRoute
+│   │   ├── context/         # AuthContext (user, role, login/logout)
+│   │   ├── pages/
+│   │   │   ├── auth/        # Login.jsx, Signup.jsx
+│   │   │   ├── student/     # Events.jsx, MyBookings.jsx, Recommendations.jsx
+│   │   │   ├── organizer/   # CreateEvent.jsx, MyEvents.jsx, Attendees.jsx
+│   │   │   └── admin/       # Users.jsx, Organizers.jsx, Events.jsx, Bookings.jsx
+│   │   └── App.jsx
+│   └── package.json
+|
+├── server/                  # Node.js + Express backend
+│   ├── config/              # db.js (MongoDB Atlas)
+│   ├── controllers/         # auth, event, booking, recommend, admin
+│   ├── middleware/          # authMiddleware.js, roleMiddleware.js
+│   ├── models/              # User.js, Event.js, Booking.js
+│   ├── routes/              # authRoutes, eventRoutes, bookingRoutes, adminRoutes
+│   ├── services/            # aiRecommender.js (TF-IDF + Cosine + Popularity), emailService.js
+│   ├── scripts/             # seedAdmin.js (CLI script to create admin securely)
+│   ├── server.js
+│   └── package.json
+|
+└── README.md

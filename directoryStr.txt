@@ -8,7 +8,7 @@ eventpass/
 │   │   ├── pages/
 │   │   │   ├── auth/        # Login.jsx, Signup.jsx
 │   │   │   ├── student/     # Events.jsx, MyBookings.jsx, Recommendations.jsx
-│   │   │   ├── organizer/   # CreateEvent.jsx, MyEvents.jsx, Attendees.jsx
+│   │   │   ├── organizer/   # CreateEvent.jsx, MyEvents.jsx, Attendees.jsx; OrganizerLayout.jsx
 │   │   │   └── admin/       # Users.jsx, Organizers.jsx, Events.jsx, Bookings.jsx
 │   │   └── App.jsx
 │   └── package.json

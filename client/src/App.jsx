@@ -3,6 +3,14 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
+import OrganizerLayout from "./pages/organizer/OrganizerLayout";
+import CreateEvent from "./pages/organizer/CreateEvent";
+import MyEvents from "./pages/organizer/MyEvents";
+import Attendees from "./pages/organizer/Attendees";
+import StudentLayout from "./pages/student/StudentLayout";
+import BrowseEvents from "./pages/student/BrowseEvents";
+import MyBookings from "./pages/student/MyBookings";
+
 
 const DashboardShell = ({ title, subtitle }) => {
   const { user, logout } = useAuth();
@@ -15,7 +23,10 @@ const DashboardShell = ({ title, subtitle }) => {
         </div>
         <div className="flex items-center gap-4">
           <span className="text-sm text-slate-700">
-            {user?.name} <span className="text-xs px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-medium">{user?.role}</span>
+            {user?.name}{" "}
+            <span className="text-xs px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-medium">
+              {user?.role}
+            </span>
           </span>
           <button
             onClick={logout}
@@ -46,26 +57,41 @@ function App() {
           <Route path="/signup" element={<Signup />} />
 
           <Route
-            path="/student/dashboard/*"
+            path="/student/dashboard"
             element={
               <ProtectedRoute allowedRoles={["student"]}>
-                <DashboardShell title="Student Dashboard" subtitle="Events · My Bookings · AI Recommendations" />
+                <StudentLayout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<Navigate to="events" replace />} />
+            <Route path="events" element={<BrowseEvents />} />
+            <Route path="my-bookings" element={<MyBookings />} />
+          </Route>
+          
+
           <Route
-            path="/organizer/dashboard/*"
+            path="/organizer/dashboard"
             element={
               <ProtectedRoute allowedRoles={["organizer"]}>
-                <DashboardShell title="Organizer Dashboard" subtitle="Create Event · My Events · Attendees" />
+                <OrganizerLayout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<Navigate to="my-events" replace />} />
+            <Route path="my-events" element={<MyEvents />} />
+            <Route path="create-event" element={<CreateEvent />} />
+            <Route path="attendees" element={<Attendees />} />
+          </Route>
+
           <Route
             path="/admin/dashboard/*"
             element={
               <ProtectedRoute allowedRoles={["admin"]}>
-                <DashboardShell title="Admin Dashboard" subtitle="Users · Organizers · Events · Bookings" />
+                <DashboardShell
+                  title="Admin Dashboard"
+                  subtitle="Users · Organizers · Events · Bookings"
+                />
               </ProtectedRoute>
             }
           />

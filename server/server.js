@@ -13,6 +13,11 @@ app.use(express.json());
 const authRoutes = require("./routes/authRoutes");
 app.use("/api/auth", authRoutes);
 
+const eventRoutes = require("./routes/eventRoutes");
+app.use("/api/events", eventRoutes);
+
+const bookingRoutes = require("./routes/bookingRoutes");
+app.use("/api/bookings", bookingRoutes);
 
 
 app.get("/api/health", (req, res) => {

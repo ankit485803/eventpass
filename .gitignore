@@ -1,0 +1,89 @@
+
+
+# ==========================================
+# EVENTPASS - ignore files & folders
+# ==========================================
+
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (sensitive)
+.env
+.env.*
+client/.env
+client/.env.*
+server/.env
+server/.env.*
+
+# Allow example environment files
+!.env.example
+!client/.env.example
+!server/.env.example
+
+
+
+
+# Frontend - React + Vite
+client/dist/
+client/build/
+client/.vite/
+client/coverage/
+
+
+
+# Backend - Node.js + Express
+server/dist/
+server/build/
+server/coverage/
+
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache/
+.vite/
+.turbo/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Uploads (if file uploads are implemented)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Deployment
+.vercel/
+.netlify/
+
+# Miscellaneous
+*.pid
+*.seed
+*.tgz

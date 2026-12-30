@@ -2,9 +2,9 @@
 eventpass/
 ├── client/                  # React (Vite) frontend
 │   ├── src/
-│   │   ├── api/             # Axios instance + auth interceptors
-│   │   ├── components/      # Navbar, EventCard, ProtectedRoute
-│   │   ├── context/         # AuthContext (user, role, login/logout)
+│   │   ├── api/             # Axios instance + auth interceptors; axios.js
+│   │   ├── components/      # Navbar, EventCard, ProtectedRoute; ProtectedRoute.jsx
+│   │   ├── context/         # AuthContext (user, role, login/logout); AuthContext.jsx
 │   │   ├── pages/
 │   │   │   ├── auth/        # Login.jsx, Signup.jsx
 │   │   │   ├── student/     # Events.jsx, MyBookings.jsx, Recommendations.jsx
@@ -15,13 +15,17 @@ eventpass/
 |
 ├── server/                  # Node.js + Express backend
 │   ├── config/              # db.js (MongoDB Atlas)
-│   ├── controllers/         # auth, event, booking, recommend, admin
+│   ├── controllers/         # auth, event, booking, recommend, admin; authController.js
 │   ├── middleware/          # authMiddleware.js, roleMiddleware.js
 │   ├── models/              # User.js, Event.js, Booking.js
-│   ├── routes/              # authRoutes, eventRoutes, bookingRoutes, adminRoutes
+│   ├── routes/              # authRoutes, eventRoutes, bookingRoutes, adminRoutes; authRoutes.js
 │   ├── services/            # aiRecommender.js (TF-IDF + Cosine + Popularity), emailService.js
 │   ├── scripts/             # seedAdmin.js (CLI script to create admin securely)
 │   ├── server.js
 │   └── package.json
 |
 └── README.md
+
+
+Terminology:
+client -- frontend, server -- backend

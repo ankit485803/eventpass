@@ -19,6 +19,10 @@ app.use("/api/events", eventRoutes);
 const bookingRoutes = require("./routes/bookingRoutes");
 app.use("/api/bookings", bookingRoutes);
 
+const adminRoutes = require("./routes/adminRoutes");
+app.use("/api/admin", adminRoutes);
+
+
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "EventPass API", timestamp: new Date().toISOString() });

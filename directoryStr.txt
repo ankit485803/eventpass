@@ -21,6 +21,7 @@ eventpass/
 │   ├── routes/              # authRoutes, eventRoutes, bookingRoutes, adminRoutes; authRoutes.js
 │   ├── services/            # aiRecommender.js (TF-IDF + Cosine + Popularity), emailService.js
 │   ├── scripts/             # seedAdmin.js (CLI script to create admin securely)
+│   ├── utils/             # recommender.js
 │   ├── server.js
 │   └── package.json
 |

@@ -1,5 +1,7 @@
 const Event = require("../models/Event");
 const Booking = require("../models/Booking");
+const { recommendEvents } = require("../utils/recommender");
+
 
 // POST /api/events (Organizer / Admin)
 const createEvent = async (req, res) => {
@@ -128,10 +130,48 @@ const getAllEvents = async (req, res) => {
   }
 };
 
+
+// GET /api/events/recommended (Student AI recommendations)
+const getRecommendedEvents = async (req, res) => {
+  try {
+    const myBookings = await Booking.find({ studentId: req.user._id }).populate("eventId");
+    const bookedEventIds = new Set(
+      myBookings.filter((b) => b.eventId).map((b) => b.eventId._id.toString())
+    );
+    const pastBookedEvents = myBookings.map((b) => b.eventId).filter(Boolean);
+
+    const publishedEvents = await Event.find({ status: "published" })
+      .populate("organizerId", "name email")
+      .sort({ date: 1 });
+
+    const candidateEvents = publishedEvents.filter(
+      (ev) => !bookedEventIds.has(ev._id.toString())
+    );
+
+    const recommended = recommendEvents({
+      candidateEvents,
+      userInterests: req.user.interests || [],
+      pastBookedEvents,
+      limit: 6,
+    });
+
+    res.json({
+      events: recommended,
+      mode: recommended.some((e) => e.recommendationType === "personalized")
+        ? "personalized"
+        : "popular",
+    });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to generate recommendations", error: err.message });
+  }
+};
+
+
 module.exports = {
   createEvent,
   getMyEvents,
   cancelEvent,
   getEventAttendees,
   getAllEvents,
+  getRecommendedEvents,
 };

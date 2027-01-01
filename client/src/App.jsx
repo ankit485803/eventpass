@@ -6,6 +6,7 @@ import Signup from "./pages/auth/Signup";
 import StudentLayout from "./pages/student/StudentLayout";
 import BrowseEvents from "./pages/student/BrowseEvents";
 import MyBookings from "./pages/student/MyBookings";
+import RecommendedEvents from "./pages/student/RecommendedEvents";
 import OrganizerLayout from "./pages/organizer/OrganizerLayout";
 import CreateEvent from "./pages/organizer/CreateEvent";
 import MyEvents from "./pages/organizer/MyEvents";
@@ -34,6 +35,7 @@ function App() {
             <Route index element={<Navigate to="events" replace />} />
             <Route path="events" element={<BrowseEvents />} />
             <Route path="my-bookings" element={<MyBookings />} />
+            <Route path="recommended" element={<RecommendedEvents />} />
           </Route>
 
           <Route

@@ -3,6 +3,7 @@ const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
+const User = require("./models/User");
 
 const app = express();
 connectDB();
@@ -12,6 +13,16 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "EventPass API", timestamp: new Date().toISOString() });
+});
+
+// DB health check (keeps MongoDB Atlas M0 active when pinged by UptimeRobot)
+app.get("/api/health/db", async (req, res) => {
+  try {
+    await User.estimatedDocumentCount();
+    res.json({ status: "ok", db: "connected" });
+  } catch (err) {
+    res.status(500).json({ status: "error", db: "disconnected" });
+  }
 });
 
 const authRoutes = require("./routes/authRoutes");
